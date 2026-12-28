@@ -87,7 +87,7 @@ ffmpeg -hide_banner -v error -timeout 8000000 -rw_timeout 8000000 \
 
 | 内容 | 谁在更新 | 频率 |
 |---|---|---|
-| `jade_extra.m3u`、`监测/翡翠台监测日志.md` | `.github/workflows/watch-jade.yml` | 每 6 小时 |
+| `jade_extra.m3u`、`监测/翡翠台监测日志.md` | `.github/workflows/watch-jade.yml` | 每 3 天 |
 | `gz.m3u` 主清单 | 维护者在联通线路实测后提交 | 按需 |
 
 `watch-jade.yml` 也可以手动触发（Actions 页面 → Run workflow）。
