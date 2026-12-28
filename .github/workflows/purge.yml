@@ -1,0 +1,18 @@
+name: purge-cdn
+
+# 主清单改动后主动刷掉 jsDelivr 的边缘缓存，避免订阅端几小时内还拿到旧内容。
+on:
+  push:
+    paths:
+      - "gz.m3u"
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 刷新 gz.m3u 缓存
+        run: |
+          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/gz.m3u" || true

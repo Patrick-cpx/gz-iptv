@@ -1,0 +1,4 @@
+# 运行期状态与临时产物
+__pycache__/
+*.pyc
+.state/*.tmp

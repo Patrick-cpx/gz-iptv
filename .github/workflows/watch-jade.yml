@@ -1,0 +1,39 @@
+name: watch-jade
+
+# 每 6 小时盯一次上游，看看有没有新的、能出画面的翡翠台/明珠台地址。
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # UTC 0/6/12/18，北京时间 8/14/20/次日 2 点
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 确认 ffmpeg 可用
+        run: ffmpeg -version | head -1
+
+      - name: 探测上游候选
+        run: python3 scripts/watch_jade.py
+
+      - name: 提交变化
+        run: |
+          git config user.name  "jade-watcher[bot]"
+          git config user.email "jade-watcher@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "本轮无变化"
+          else
+            git commit -m "chore(monitor): 更新翡翠台候选源 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
+
+      - name: 刷新 jsDelivr 缓存
+        run: |
+          curl -s "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/jade_extra.m3u" > /dev/null || true
