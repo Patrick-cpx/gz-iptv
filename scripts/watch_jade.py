@@ -149,7 +149,7 @@ def main():
         dedup.append((name, u))
     with open(OUT_M3U, "w", encoding="utf-8", newline="\n") as f:
         f.write("#EXTM3U\n")
-        f.write("# 港澳台候选源 · 由 .github/workflows/watch-jade.yml 每 6 小时自动探测\n")
+        f.write("# 港澳台候选源 · 由 .github/workflows/watch-jade.yml 每 3 天自动探测\n")
         f.write("# 判据：ffmpeg 解码 5 秒无错误输出才收录；仅代表 GitHub 机房可播，\n")
         f.write("# 香港本地版权限制的源在境内网络可能仍不可用，请在 APTV 里自行确认。\n")
         for name, u in dedup:
